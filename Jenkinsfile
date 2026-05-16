@@ -11,7 +11,7 @@ pipeline{
             steps{
                 script{
                   echo "========executing settingup environment========"
-                  bat 'docker build -t flask-user-api-image:latest .'
+                  bat 'docker build -t flask-jenkins-sqlite-image:latest .'
                 }
             }
         }
@@ -19,10 +19,9 @@ pipeline{
         stage("Deploy Docker Container"){
             steps{
                 script{
-                    
-                bat 'docker run -d -p 5000:5000 --name flask-user-api-container flask-user-api-image:latest'
+                  bat 'docker run -d -p 9091:5000 --name flask-sqlite-container flask-jenkins-sqlite-image:latest'
                 }
             }
         }
     }
-} 
+}  
